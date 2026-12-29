@@ -251,43 +251,42 @@ hydrateRoot(document.getElementById("root"), <App />);
 
 ## React API reference
 
----
+### `createRoot()`
 
-API Environment Purpose
+- **Environment:** Client
+- **Purpose:** Creates a React root for client-side rendering.
 
----
+### `hydrateRoot()`
 
-`createRoot()` Client Creates a React root
-for client-side
-rendering
+- **Environment:** Client
+- **Purpose:** Attaches React to existing server-generated HTML and makes it interactive.
 
-`hydrateRoot()` Client Attaches React to
-server-generated HTML
+### `renderToString()`
 
-`renderToString()` Server / Build Renders a React tree to
-an HTML string
+- **Environment:** Server / Build
+- **Purpose:** Renders a React tree into an HTML string.
 
-`renderToStaticMarkup()` Server / Build Renders non-hydratable
-static HTML
+### `renderToStaticMarkup()`
 
-`renderToPipeableStream()` Node.js server Streams server-rendered
-HTML
+- **Environment:** Server / Build
+- **Purpose:** Renders a React tree into static HTML that cannot be hydrated.
+
+### `renderToPipeableStream()`
+
+- **Environment:** Node.js server
+- **Purpose:** Streams server-rendered HTML progressively.
 
 ---
 
 ## Mental model
 
-API / Concept Remember it as
+Think of each API in terms of what it does:
 
----
+- **`createRoot`** — Render from scratch.
+- **`hydrateRoot`** — Attach React to existing HTML.
+- **`renderToString`** — Render to an HTML string.
+- **`renderToStaticMarkup`** — Generate static, non-hydratable HTML.
+- **`renderToPipeableStream`** — Stream HTML progressively.
+- **ISR** — Cache, revalidate, and regenerate pages.
 
-`createRoot` Render from scratch
-`hydrateRoot` Attach to existing HTML
-`renderToString` Render to an HTML string
-`renderToStaticMarkup` Render static HTML
-`renderToPipeableStream` Stream HTML
-ISR Cache + revalidation + regeneration
-
-**Important:** React provides rendering APIs. The HTTP server, build
-process, file generation, caching, and revalidation are application or
-framework responsibilities.
+**Important:** React provides rendering APIs. The HTTP server, build process, file generation, caching, and revalidation are application or framework responsibilities.
