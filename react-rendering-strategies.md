@@ -43,8 +43,13 @@ createRoot(document.getElementById("root")).render(<App />);
 
 ```html
 <!-- index.html -->
-<div id="root"></div>
-<script type="module" src="/client.jsx"></script>
+<!DOCTYPE html>
+<html>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/client.jsx"></script>
+  </body>
+</html>
 ```
 
 **Flow:** `HTML shell → JavaScript → createRoot() → UI`
