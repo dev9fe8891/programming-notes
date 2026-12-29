@@ -20,35 +20,13 @@ export default function App() {
 
 ## At a glance
 
----
-
-Strategy HTML is generated Main React API Client entry
-point
-
----
-
-**CSR** In the browser, `createRoot` `createRoot`
-at runtime
-
-**SSR** On the server, `renderToString` `hydrateRoot`
-per request
-
-**SSG** At build time `renderToString` or Usually
-`renderToStaticMarkup` `hydrateRoot` if
-interactive
-
-**ISR** At build time, No dedicated React API Usually
-then regenerated `hydrateRoot` if
-after interactive
-revalidation
-
-**Streaming SSR** On the server, `renderToPipeableStream` `hydrateRoot`
-progressively per  
- request
-
----
-
----
+| Strategy          | HTML generation                   | Main React API                            | Client entry point             |
+| ----------------- | --------------------------------- | ----------------------------------------- | ------------------------------ | --- |
+| **CSR**           | Browser, at runtime               | `createRoot`                              | `createRoot`                   |
+| **SSR**           | Server, per request               | `renderToString`                          | `hydrateRoot`                  |
+| **SSG**           | Build time                        | `renderToString` / `renderToStaticMarkup` | `hydrateRoot` (if interactive) |
+| **ISR**           | Build time + revalidation         | No dedicated React API                    | `hydrateRoot` (if interactive) |
+| **Streaming SSR** | Server, progressively per request | `renderToPipeableStream`                  | `hydrateRoot`                  |     |
 
 ## 1. CSR --- Client-Side Rendering
 
