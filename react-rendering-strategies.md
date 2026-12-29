@@ -21,12 +21,12 @@ export default function App() {
 ## At a glance
 
 | Strategy          | HTML generation                   | Main React API                            | Client entry point             |
-| ----------------- | --------------------------------- | ----------------------------------------- | ------------------------------ | --- |
+| :---------------- | :-------------------------------- | :---------------------------------------- | :----------------------------- |
 | **CSR**           | Browser, at runtime               | `createRoot`                              | `createRoot`                   |
 | **SSR**           | Server, per request               | `renderToString`                          | `hydrateRoot`                  |
 | **SSG**           | Build time                        | `renderToString` / `renderToStaticMarkup` | `hydrateRoot` (if interactive) |
 | **ISR**           | Build time + revalidation         | No dedicated React API                    | `hydrateRoot` (if interactive) |
-| **Streaming SSR** | Server, progressively per request | `renderToPipeableStream`                  | `hydrateRoot`                  |     |
+| **Streaming SSR** | Server, progressively per request | `renderToPipeableStream`                  | `hydrateRoot`                  |
 
 ## 1. CSR --- Client-Side Rendering
 
